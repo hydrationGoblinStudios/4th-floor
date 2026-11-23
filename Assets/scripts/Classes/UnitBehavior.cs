@@ -103,7 +103,7 @@ public class UnitBehavior : MonoBehaviour
     public bool sureCrit;
     public bool protecao;
     public int NextStrikeCrit;
-
+    public int currentDamage;
     void Start()
     {   //lembrar de manter o objeto de player acima do objeto do inimigo
         if(Weapon != null)

@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using Unity.VisualScripting;
+using UnityEditor;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using System.Linq;
-using UnityEditor;
-using Unity.VisualScripting;
 public class BattleManager : MonoBehaviour
 {
     public static BattleManager Instance;
@@ -591,24 +592,51 @@ public class BattleManager : MonoBehaviour
             ExtraAttackTargets.RemoveAt(0);
             ExtraAttackSkill.RemoveAt(0);
         }
-        if (playerTeam[0].hp > 0 && state == BattleState.Wait) { PlayerBar += Time.fixedUnscaledDeltaTime * (playerTeam[0].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[0] = PlayerBar;
+
+        foreach (UnitBehavior ub in playerTeam)
+        {
+            if (ub.Pendure == true && ub.hp <= 0)
+            {
+                ub.hp = 1;
+                {
+                    if (ub.skills.Contains("Alma Inabalável"))
+                    {
+                        ub.hp += (int)((ub.maxhp * 0.35) - 1);
+                    }
+                }
+            }
         }
-        else if (playerTeam[0].UnitName != "" && playerTeam[0].hp <0) { playerTeam[0].animator.SetTrigger("UnitDie"); }
+        foreach (UnitBehavior ub in enemyTeam)
+        {
+            if (ub.Pendure == true && ub.hp <= 0)
+            {
+                ub.hp = 1;
+                {
+                    if (ub.skills.Contains("Alma Inabalável"))
+                    {
+                        ub.hp += (int)((ub.maxhp * 0.35) - 1);
+                    }
+                }
+            }
+
+            if (playerTeam[0].hp > 0 && state == BattleState.Wait) { PlayerBar += Time.fixedUnscaledDeltaTime * (playerTeam[0].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[0] = PlayerBar;
+        }
+        else if (playerTeam[0].UnitName != "" && playerTeam[0].hp <= 0) { playerTeam[0].animator.SetTrigger("UnitDie"); }
         if (playerTeam[1].hp > 0 && state == BattleState.Wait) { PlayerBar2 += Time.fixedUnscaledDeltaTime * (playerTeam[1].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[1] = PlayerBar2;
         }
-        else if (playerTeam[1].UnitName != "" && playerTeam[1].hp < 0) { playerTeam[1].animator.SetTrigger("UnitDie"); }
+        else if (playerTeam[1].UnitName != "" && playerTeam[1].hp <= 0) { playerTeam[1].animator.SetTrigger("UnitDie"); }
         if (playerTeam[2].hp > 0 && state == BattleState.Wait) { PlayerBar3 += Time.fixedUnscaledDeltaTime * (playerTeam[2].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[2] = PlayerBar3;
         }
-        else if (playerTeam[2].UnitName != "" && playerTeam[2].hp < 0) { playerTeam[2].animator.SetTrigger("UnitDie"); }
+        else if (playerTeam[2].UnitName != "" && playerTeam[2].hp <= 0) { playerTeam[2].animator.SetTrigger("UnitDie"); }
         if (enemyTeam[0].hp > 0 && state == BattleState.Wait) { EnemyBar += Time.fixedUnscaledDeltaTime * (enemyTeam[0].speed * CheckWeight(enemyTeam[0])) * battleSpeed; EnemyBars[0] = EnemyBar;
         }
-        else if (enemyTeam[0].UnitName != "" && enemyTeam[0].hp < 0) { enemyTeam[0].animator.SetTrigger("UnitDie"); }
+        else if (enemyTeam[0].UnitName != "" && enemyTeam[0].hp <= 0) { enemyTeam[0].animator.SetTrigger("UnitDie"); }
         if (enemyTeam[1].hp > 0 && state == BattleState.Wait) { EnemyBar2 += Time.fixedUnscaledDeltaTime * (enemyTeam[1].speed * CheckWeight(enemyTeam[1])) * battleSpeed; EnemyBars[1] = EnemyBar2;
         }
-        else if (enemyTeam[1].UnitName != "" && enemyTeam[1].hp < 0) { enemyTeam[1].animator.SetTrigger("UnitDie"); }
+        else if (enemyTeam[1].UnitName != "" && enemyTeam[1].hp <= 0) { enemyTeam[1].animator.SetTrigger("UnitDie"); }
         if (enemyTeam[2].hp > 0 && state == BattleState.Wait) { EnemyBar3 += Time.fixedUnscaledDeltaTime * (enemyTeam[2].speed * CheckWeight(enemyTeam[2])) * battleSpeed; EnemyBars[2] = EnemyBar3;
         }
-        else if (enemyTeam[2].UnitName != "" && enemyTeam[2].hp < 0) { enemyTeam[2].animator.SetTrigger("UnitDie"); }
+        else if (enemyTeam[2].UnitName != "" && enemyTeam[2].hp <= 0) { enemyTeam[2].animator.SetTrigger("UnitDie"); }
         int c = 0;
         foreach (Slider sl in PlayerActionBar)
         {
@@ -1117,11 +1145,17 @@ public class BattleManager : MonoBehaviour
         }
         else { state = BattleState.PlayerTurn; }
 
-        
 
 
-        attacker.power = attacker.str + attacker.Weapon.power;
-        //Pskill = 0;
+
+        if (attacker.Weapon.damageType == 0)
+        {
+            attacker.power = attacker.str + attacker.Weapon.power;
+        }
+        else
+        {
+            attacker.power = attacker.mag + attacker.Weapon.power;
+        }        //Pskill = 0;
         attacker.SkillManager.currentDamageBonus = 0;
         int attackerDamage = attacker.power - Target.defenses[attacker.Weapon.damageType];
         if (attackerDamage <= 0) { attackerDamage = 1; }
@@ -2023,4 +2057,18 @@ public class BattleManager : MonoBehaviour
         
         nextAttack.attacker = null;
     }       
+    public void CurrentDamage()
+    {
+        foreach(UnitBehavior ub in playerTeam)
+        {
+            if (ub.Weapon.damageType == 0)
+            {
+                ub.power = ub.str + ub.Weapon.power;
+            }
+            else
+            {
+                ub.power = ub.mag + ub.Weapon.power;
+            }
+        }
+    }
 }
