@@ -248,6 +248,40 @@ MonoBehaviour:
   option3: "Voc\xEA tem algum rem\xE9dio para amn\xE9sia?"
   option4: Adeus
   sprite: {fileID: 21300000, guid: 04180ce4ac1c8c14e8a6d315051716ce, type: 3}
+--- !u!114 &-6414823275641935615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb9a438399622d459a4b977d98ff99b, type: 3}
+  m_Name: Stop N Skill Shop
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: 1700.2588, y: -807.94336}
+  ports:
+    keys:
+    - entry
+    values:
+    - _fieldName: entry
+      _node: {fileID: -6414823275641935615}
+      _typeQualifiedName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections:
+      - fieldName: exit4
+        node: {fileID: 2032893128295903187}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  spriteRenderer: {fileID: 0}
+  SceneInteractable: {fileID: 0}
+  calendario: {fileID: 0}
+  entry: 0
 --- !u!114 &-5889907925496138694
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -802,9 +836,9 @@ MonoBehaviour:
   - {fileID: 2381864451638483046}
   - {fileID: 3715736242840182365}
   - {fileID: -2708376811445401858}
-  - {fileID: 2650930084645459495}
   - {fileID: 6592875811233119639}
-  current: {fileID: 6251200480659709764}
+  - {fileID: -6414823275641935615}
+  current: {fileID: 0}
 --- !u!114 &1827378163121239651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -988,7 +1022,7 @@ MonoBehaviour:
         PublicKeyToken=b77a5c561934e089
       connections:
       - fieldName: entry
-        node: {fileID: 2650930084645459495}
+        node: {fileID: -6414823275641935615}
         reroutePoints: []
       _direction: 1
       _connectionType: 0
@@ -1004,7 +1038,7 @@ MonoBehaviour:
     com eles?"
   option2: Tenho algumas perguntas.
   option3: Adeus
-  option4: 
+  option4: Loja(teste
   sprite: {fileID: 21300000, guid: 04180ce4ac1c8c14e8a6d315051716ce, type: 3}
 --- !u!114 &2085379214772183230
 MonoBehaviour:
@@ -1019,7 +1053,7 @@ MonoBehaviour:
   m_Name: Dialogue
   m_EditorClassIdentifier: 
   graph: {fileID: 11400000}
-  position: {x: 1736, y: -504}
+  position: {x: 1848, y: -504}
   ports:
     keys:
     - entry
@@ -1103,38 +1137,6 @@ MonoBehaviour:
   dialogue: "Ah, comparado \xE0 aqui n\xE3o \xE9 nada demais. Na verdade l\xE1 \xE9
     um lugar bem mais in\xF3spito que este."
   sprite: {fileID: 21300000, guid: 4c59d383975806f4aa1ff4dd86467d32, type: 3}
---- !u!114 &2650930084645459495
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b02f247d9b14698438e2d74800ab78da, type: 3}
-  m_Name: Stop
-  m_EditorClassIdentifier: 
-  graph: {fileID: 11400000}
-  position: {x: 1736, y: -648}
-  ports:
-    keys:
-    - entry
-    values:
-    - _fieldName: entry
-      _node: {fileID: 2650930084645459495}
-      _typeQualifiedName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
-        PublicKeyToken=b77a5c561934e089
-      connections:
-      - fieldName: exit4
-        node: {fileID: 2032893128295903187}
-        reroutePoints: []
-      _direction: 0
-      _connectionType: 0
-      _typeConstraint: 0
-      _dynamic: 0
-  spriteRenderer: {fileID: 0}
-  entry: 0
 --- !u!114 &3344451182134146453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1351,7 +1353,7 @@ MonoBehaviour:
   m_Name: Stop
   m_EditorClassIdentifier: 
   graph: {fileID: 11400000}
-  position: {x: 1736, y: -344}
+  position: {x: 1736, y: -536}
   ports:
     keys:
     - entry
@@ -1544,7 +1546,7 @@ MonoBehaviour:
   m_Name: Stop
   m_EditorClassIdentifier: 
   graph: {fileID: 11400000}
-  position: {x: 3848, y: 456}
+  position: {x: 4136, y: 440}
   ports:
     keys:
     - entry

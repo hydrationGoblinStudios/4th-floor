@@ -1149,6 +1149,7 @@ MonoBehaviour:
   - Forja
   - Esgoto
   - AltarDeReza
+  - Laboratorio
   graphs:
   - {fileID: 11400000, guid: 3dc738677bd3db647a05f4ed683b05d3, type: 2}
   - {fileID: 11400000, guid: be1fb045bf1c6d74785e2195e4f438b2, type: 2}
@@ -1200,7 +1201,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 006d5e4ea4191ea418a2c47e278cf25c, type: 2}
   - {fileID: 11400000, guid: 39b6aeffe0c2957438535ef734080044, type: 2}
   - {fileID: 11400000, guid: ee5eebe068d4e034da9c8e391f4e2dec, type: 2}
-  StoryFlags: []
+  StoryFlags:
+  - {fileID: 11400000, guid: 72f51b0666aaad941b32b3e584308a0b, type: 2}
   im: {fileID: 0}
   plantaDia: 40
   SwordList: []

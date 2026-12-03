@@ -583,7 +583,8 @@ public class BattleManager : MonoBehaviour
     IEnumerator Wait()
     {
         waiting = true;
-        if (ExtraAttackAttackers.Count > 0) {
+        if (ExtraAttackAttackers.Count > 0)
+        {
             Debug.Log("extra attack queue");
             StartCoroutine(ExtraAttack(ExtraAttackAttackers[0], ExtraAttackTargets[0], ExtraAttackMult[0], ExtraAttackLifeSteal[0], ExtraAttackSkill[0]));
             ExtraAttackAttackers.RemoveAt(0);
@@ -619,92 +620,104 @@ public class BattleManager : MonoBehaviour
                 }
             }
 
-            if (playerTeam[0].hp > 0 && state == BattleState.Wait) { PlayerBar += Time.fixedUnscaledDeltaTime * (playerTeam[0].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[0] = PlayerBar;
-        }
-        else if (playerTeam[0].UnitName != "" && playerTeam[0].hp <= 0) { playerTeam[0].animator.SetTrigger("UnitDie"); }
-        if (playerTeam[1].hp > 0 && state == BattleState.Wait) { PlayerBar2 += Time.fixedUnscaledDeltaTime * (playerTeam[1].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[1] = PlayerBar2;
-        }
-        else if (playerTeam[1].UnitName != "" && playerTeam[1].hp <= 0) { playerTeam[1].animator.SetTrigger("UnitDie"); }
-        if (playerTeam[2].hp > 0 && state == BattleState.Wait) { PlayerBar3 += Time.fixedUnscaledDeltaTime * (playerTeam[2].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[2] = PlayerBar3;
-        }
-        else if (playerTeam[2].UnitName != "" && playerTeam[2].hp <= 0) { playerTeam[2].animator.SetTrigger("UnitDie"); }
-        if (enemyTeam[0].hp > 0 && state == BattleState.Wait) { EnemyBar += Time.fixedUnscaledDeltaTime * (enemyTeam[0].speed * CheckWeight(enemyTeam[0])) * battleSpeed; EnemyBars[0] = EnemyBar;
-        }
-        else if (enemyTeam[0].UnitName != "" && enemyTeam[0].hp <= 0) { enemyTeam[0].animator.SetTrigger("UnitDie"); }
-        if (enemyTeam[1].hp > 0 && state == BattleState.Wait) { EnemyBar2 += Time.fixedUnscaledDeltaTime * (enemyTeam[1].speed * CheckWeight(enemyTeam[1])) * battleSpeed; EnemyBars[1] = EnemyBar2;
-        }
-        else if (enemyTeam[1].UnitName != "" && enemyTeam[1].hp <= 0) { enemyTeam[1].animator.SetTrigger("UnitDie"); }
-        if (enemyTeam[2].hp > 0 && state == BattleState.Wait) { EnemyBar3 += Time.fixedUnscaledDeltaTime * (enemyTeam[2].speed * CheckWeight(enemyTeam[2])) * battleSpeed; EnemyBars[2] = EnemyBar3;
-        }
-        else if (enemyTeam[2].UnitName != "" && enemyTeam[2].hp <= 0) { enemyTeam[2].animator.SetTrigger("UnitDie"); }
-        int c = 0;
-        foreach (Slider sl in PlayerActionBar)
-        {
-            sl.value = PlayerBars[c];
-            c++;
-        }
-        c = 0;
-        foreach (Slider sl in EnemyActionBar)
-        {
-            sl.value = EnemyBars[c];
-            c++;
-        }
-        if (PlayerBar >= 100 & state == BattleState.Wait)
-        {
-            state = BattleState.PlayerTurn;
+            if (playerTeam[0].hp > 0 && state == BattleState.Wait)
+            {
+                PlayerBar += Time.fixedUnscaledDeltaTime * (playerTeam[0].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[0] = PlayerBar;
+            }
+            else if (playerTeam[0].UnitName != "" && playerTeam[0].hp <= 0) { playerTeam[0].animator.SetTrigger("UnitDie"); }
+            if (playerTeam[1].hp > 0 && state == BattleState.Wait)
+            {
+                PlayerBar2 += Time.fixedUnscaledDeltaTime * (playerTeam[1].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[1] = PlayerBar2;
+            }
+            else if (playerTeam[1].UnitName != "" && playerTeam[1].hp <= 0) { playerTeam[1].animator.SetTrigger("UnitDie"); }
+            if (playerTeam[2].hp > 0 && state == BattleState.Wait)
+            {
+                PlayerBar3 += Time.fixedUnscaledDeltaTime * (playerTeam[2].speed * CheckWeight(playerTeam[0])) * battleSpeed; PlayerBars[2] = PlayerBar3;
+            }
+            else if (playerTeam[2].UnitName != "" && playerTeam[2].hp <= 0) { playerTeam[2].animator.SetTrigger("UnitDie"); }
+            if (enemyTeam[0].hp > 0 && state == BattleState.Wait)
+            {
+                EnemyBar += Time.fixedUnscaledDeltaTime * (enemyTeam[0].speed * CheckWeight(enemyTeam[0])) * battleSpeed; EnemyBars[0] = EnemyBar;
+            }
+            else if (enemyTeam[0].UnitName != "" && enemyTeam[0].hp <= 0) { enemyTeam[0].animator.SetTrigger("UnitDie"); }
+            if (enemyTeam[1].hp > 0 && state == BattleState.Wait)
+            {
+                EnemyBar2 += Time.fixedUnscaledDeltaTime * (enemyTeam[1].speed * CheckWeight(enemyTeam[1])) * battleSpeed; EnemyBars[1] = EnemyBar2;
+            }
+            else if (enemyTeam[1].UnitName != "" && enemyTeam[1].hp <= 0) { enemyTeam[1].animator.SetTrigger("UnitDie"); }
+            if (enemyTeam[2].hp > 0 && state == BattleState.Wait)
+            {
+                EnemyBar3 += Time.fixedUnscaledDeltaTime * (enemyTeam[2].speed * CheckWeight(enemyTeam[2])) * battleSpeed; EnemyBars[2] = EnemyBar3;
+            }
+            else if (enemyTeam[2].UnitName != "" && enemyTeam[2].hp <= 0) { enemyTeam[2].animator.SetTrigger("UnitDie"); }
+            int c = 0;
+            foreach (Slider sl in PlayerActionBar)
+            {
+                sl.value = PlayerBars[c];
+                c++;
+            }
+            c = 0;
+            foreach (Slider sl in EnemyActionBar)
+            {
+                sl.value = EnemyBars[c];
+                c++;
+            }
+            if (PlayerBar >= 100 & state == BattleState.Wait)
+            {
+                state = BattleState.PlayerTurn;
 
-            StartCoroutine(Attack(playerTeam[0], enemyTeam[PickTargeting(playerTeam[0],enemyTeam)]));
+                StartCoroutine(Attack(playerTeam[0], enemyTeam[PickTargeting(playerTeam[0], enemyTeam)]));
 
-            PlayerBar = 0;
-            PlayerBars[0] = 0;
-        }
-        else if (PlayerBar2 >= 100 & state == BattleState.Wait)
-        {
-            state = BattleState.PlayerTurn;
+                PlayerBar = 0;
+                PlayerBars[0] = 0;
+            }
+            else if (PlayerBar2 >= 100 & state == BattleState.Wait)
+            {
+                state = BattleState.PlayerTurn;
 
-            StartCoroutine(Attack(playerTeam[1], enemyTeam[PickTargeting(playerTeam[1], enemyTeam)]));
-            PlayerBar2 = 0;
-            PlayerBars[1] = 0;
-        }
-        else if (PlayerBar3 >= 100 & state == BattleState.Wait)
-        {
-            state = BattleState.PlayerTurn;
+                StartCoroutine(Attack(playerTeam[1], enemyTeam[PickTargeting(playerTeam[1], enemyTeam)]));
+                PlayerBar2 = 0;
+                PlayerBars[1] = 0;
+            }
+            else if (PlayerBar3 >= 100 & state == BattleState.Wait)
+            {
+                state = BattleState.PlayerTurn;
 
-            StartCoroutine(Attack(playerTeam[2], enemyTeam[PickTargeting(playerTeam[2], enemyTeam)]));
-            PlayerBar3 = 0;
-            PlayerBars[2] = 0;
-        }
-        else if (EnemyBar >= 100 & state == BattleState.Wait)
-        {
-            state = BattleState.EnemyTurn;
+                StartCoroutine(Attack(playerTeam[2], enemyTeam[PickTargeting(playerTeam[2], enemyTeam)]));
+                PlayerBar3 = 0;
+                PlayerBars[2] = 0;
+            }
+            else if (EnemyBar >= 100 & state == BattleState.Wait)
+            {
+                state = BattleState.EnemyTurn;
 
-            StartCoroutine(Attack(enemyTeam[0], playerTeam[PickTargeting(enemyTeam[0],playerTeam)]));
-            EnemyBar = 0;
-            EnemyBars[0] = 0;
-        }
-        else if (EnemyBar2 >= 100 & state == BattleState.Wait)
-        {
-            state = BattleState.EnemyTurn;
+                StartCoroutine(Attack(enemyTeam[0], playerTeam[PickTargeting(enemyTeam[0], playerTeam)]));
+                EnemyBar = 0;
+                EnemyBars[0] = 0;
+            }
+            else if (EnemyBar2 >= 100 & state == BattleState.Wait)
+            {
+                state = BattleState.EnemyTurn;
 
-            StartCoroutine(Attack(enemyTeam[1], playerTeam[PickTargeting(enemyTeam[1],playerTeam)]));
-            EnemyBar2 = 0;
-            EnemyBars[1] = 0;
-        }
-        else if (EnemyBar3 >= 100 & state == BattleState.Wait)
-        {
-            state = BattleState.EnemyTurn;
+                StartCoroutine(Attack(enemyTeam[1], playerTeam[PickTargeting(enemyTeam[1], playerTeam)]));
+                EnemyBar2 = 0;
+                EnemyBars[1] = 0;
+            }
+            else if (EnemyBar3 >= 100 & state == BattleState.Wait)
+            {
+                state = BattleState.EnemyTurn;
 
-            StartCoroutine(Attack(enemyTeam[2], playerTeam[PickTargeting(enemyTeam[2],playerTeam)]));
-            EnemyBar3 = 0;
-            EnemyBars[2] = 0;
-        }
-        else
-        {
-            yield return new WaitForSeconds((float)0.01);
-            waiting = false;
+                StartCoroutine(Attack(enemyTeam[2], playerTeam[PickTargeting(enemyTeam[2], playerTeam)]));
+                EnemyBar3 = 0;
+                EnemyBars[2] = 0;
+            }
+            else
+            {
+                yield return new WaitForSeconds((float)0.01);
+                waiting = false;
+            }
         }
     }
-
     public int PickTargeting(UnitBehavior ub, List<UnitBehavior> unitList)
     {
         int x = 9999;

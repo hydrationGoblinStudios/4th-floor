@@ -723,6 +723,14 @@ public class SkillManager : MonoBehaviour
                 user.avoid += 15;
 
                 return 0;
+            case "Lingua de porco":
+                user.str += maxhp/50;
+
+                return 0;
+            case "Pé de coelho":
+                user.luck += 6;
+
+                return 0;
             case "Presença Poderosa":
                 foreach(UnitBehavior ub in team)
                 {
