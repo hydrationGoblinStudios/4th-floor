@@ -134,6 +134,16 @@ public class SkillManager : MonoBehaviour
                     user.battleManager.QueueExtraAttack(user, target);
                 }
                 return 0;
+            case "Ventania":             
+                    StartCoroutine(IconPopup(user.Icon, "Ventania"));
+                    user.battleManager.QueueExtraAttack(user, target);            
+                return 0;
+            case "Claymore":
+                if(user.speed > target.speed)
+                {
+                    return user.currentDamage / 4;
+                }
+                return 0;
             case "Destroçar":
 
                 if (Random.Range(0, 101) <= (int)(user.dex/3))
@@ -236,6 +246,14 @@ public class SkillManager : MonoBehaviour
                 return 0;
             case "Espada Maldita":
                 target.maxhp -= 10;
+                return 0;
+            case "Esmaga-Ossos":
+                if(user.Weapon.weight == Item.WeaponWeight.Light)
+                {
+                    user.battleManager.currentHitBonus += 15;
+                    user.NextStrikeCrit += 5;
+                    return 3;
+                }
                 return 0;
             case "Olhos de Águia":
                 user.sureShot = true;
@@ -723,6 +741,10 @@ public class SkillManager : MonoBehaviour
                 user.avoid += 15;
 
                 return 0;
+            case "Zweinhander":
+                user.flatDamageSoulGain += 10;
+
+                return 0;
             case "Lingua de porco":
                 user.str += maxhp/50;
 
@@ -751,7 +773,11 @@ public class SkillManager : MonoBehaviour
 
                 return 0;
             case "Ascenção":
-                StartCoroutine(RitmoDaCacadaBuff(user));
+                StartCoroutine(AscençãoBuff(user));
+
+                return 0;
+            case "Sabre Divino":
+                StartCoroutine(SabreDivinoTimer(user,target,team,enemyTeam));
 
                 return 0;
             case "Arma de Renome":
@@ -778,6 +804,9 @@ public class SkillManager : MonoBehaviour
                 return 0;
             case "Abater os Porcos":
                 StartCoroutine(AbaterosPorcosBuff(user));
+                return 0;
+            case "Perfura-Aço":
+                user.armorpen += 25;
                 return 0;
             case "Magia Maligna":
                 if (user.position == 2)
@@ -911,6 +940,16 @@ public class SkillManager : MonoBehaviour
             case "Armas Arcânas":
                 user.Weapon.damageType = 2;
                 return 0;
+            case "Iceberg":
+                user.speed -= 20;
+                if(user.speed >1)
+                {
+                    user.speed = 1;
+                }
+                user.maxhp += 130;
+                user.def += 13;
+                user.mdef += 13;
+                return 0;
             case "Penetrar Defesas":
                 user.armorpen += 25;
                 user.magicpen += 25;
@@ -959,6 +998,11 @@ public class SkillManager : MonoBehaviour
                 {
                     user.lifesteal += (float)0.15;
                 }
+                return 0;
+            case "Come-Carne":
+
+                    user.lifesteal += (float)0.15;
+                
                 return 0;
             case "MotivaçãoForcada":
                 StartCoroutine(IconPopup(user.Icon, "Icone_Guerreiro"));
@@ -1031,6 +1075,33 @@ public class SkillManager : MonoBehaviour
                 {
                     user.power += 5;
                     user.crit += 5;
+                }
+
+                return 0;
+            case "Metamorfo":
+
+
+                StartCoroutine(IconPopup(user.Icon, "Metamorfo"));
+
+                if (user.position == 1)
+                {
+                    user.Weapon.power += (user.Weapon.power + user.str)/5;
+                    user.maxhp += maxhp/5;
+                    user.def -= def/5;
+                    user.mdef -= mdef/5;
+                }
+
+                if (user.position == 2)
+                {
+                    user.maxhp += maxhp / 10;
+                    user.Weapon.power += (user.Weapon.power + user.str) / 20;
+                }
+
+                if (user.position == 3)
+                {
+                    user.maxhp -= maxhp / 4;
+                    user.speed += speed/5;
+                    user.Weapon.power += (user.Weapon.power + user.str) / 4;
                 }
 
                 return 0;
@@ -1185,7 +1256,17 @@ public class SkillManager : MonoBehaviour
                 }
 
                 return 0;
+            case "Machadinha Certeira":
 
+                if (user.position == 3)
+                {
+                    StartCoroutine(IconPopup(user.Icon, "Maestria da Posição 3"));
+                    user.power += 3;
+                    user.hit += 15;
+                    user.crit += 5;
+                }
+
+                return 0;
             case "Começo Afortunado":
 
                 StartCoroutine(IconPopup(user.Icon, "Começo Afortunado"));
@@ -1914,6 +1995,20 @@ public class SkillManager : MonoBehaviour
             }
         }
     }
+    IEnumerator SabreDivinoTimer(UnitBehavior user, UnitBehavior target, List<UnitBehavior> team, List<UnitBehavior> enemyTeam)
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(6);
+            StartCoroutine(IconPopup(user.Icon, "Cura"));
+
+            user.hp += (int)user.hp / 10;
+            foreach (string skill in user.skills)
+            {
+                PostHealthChange(skill, user, target, team, enemyTeam);
+            }
+        }
+    }
     IEnumerator SalvacaoTimer(UnitBehavior user, UnitBehavior target, List<UnitBehavior> team, List<UnitBehavior> enemyTeam)
     {
         while (true)
@@ -2215,6 +2310,7 @@ public class SkillManager : MonoBehaviour
         yield return new WaitForSeconds(15);
         user.skills.Add("RitmoDaCacada3");
     }
+
     IEnumerator AscençãoBuff(UnitBehavior user)
     {
         yield return new WaitForSeconds(15);

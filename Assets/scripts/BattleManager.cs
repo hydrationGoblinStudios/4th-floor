@@ -25,6 +25,7 @@ public class BattleManager : MonoBehaviour
     //Player1
     public int Phit;
     public int Pcrit;
+    public int currentHitBonus;
 
     public GameObject[] enemyList;
     [HideInInspector]
@@ -1066,14 +1067,15 @@ public class BattleManager : MonoBehaviour
         if(attacker.SkillManager.Silenced <= 0) { 
         attacker.soul += 15 + attacker.soulgain;
         }
-        if (attacker.soul <= attacker.maxsoul && Random.Range(0, 101) <= Phit || attacker.sureShot)
+        if (attacker.soul <= attacker.maxsoul && Random.Range(0, 101) <= Phit + currentHitBonus|| attacker.sureShot)
         {
+            currentHitBonus = 0;
             attacker.sureShot = false;
             AttackHit(attacker, Target, attackerDamage, attackerTeam, targetTeam);
         }
         else if (attacker.soul >= attacker.maxsoul && attacker.equippedSoulIsAttack)
         {
-            if (Random.Range(0, 101) <= Phit|| attacker.sureShot)
+            if (Random.Range(0, 101) <= Phit + currentHitBonus || attacker.sureShot)
             {
                 attacker.sureShot = false;
                 AttackHit(attacker, Target, attackerDamage, attackerTeam, targetTeam);
@@ -1208,7 +1210,7 @@ public class BattleManager : MonoBehaviour
         {
             Phit -= 25;
         }
-        if (Random.Range(0, 101) <= Phit)
+        if (Random.Range(0, 101) <= Phit + currentHitBonus)
         {
             ExtraAttackHit(attacker, Target, attackerDamage, attackerTeam, targetTeam, DamageMultiplier, lifeSteal);
         }
@@ -1573,7 +1575,7 @@ public class BattleManager : MonoBehaviour
         if (attacker.soul >= attacker.maxsoul && !attacker.equippedSoulIsAttack)
         {
             attacker.soul -= attacker.maxsoul;
-            attacker.SkillManager.NaSoulproc(attacker.equipedSoul, attacker, Target, attackerTeam, targetTeam);
+            StartCoroutine(attacker.SkillManager.NaSoulproc(attacker.equipedSoul, attacker, Target, attackerTeam, targetTeam));
         }
         int PskillPostHealthlChange = attacker.SkillManager.currentDamageBonus;
         foreach (string skill in Target.skills)
@@ -2044,7 +2046,7 @@ public class BattleManager : MonoBehaviour
         StartCoroutine(FadeOutText(nextAttack.target.damageTMP, nextAttack.damageDone));
         if (nextAttack.target.SkillManager.Silenced <= 0)
         {
-        nextAttack.target.soul += (int)((nextAttack.damageDone / 5) * nextAttack.target.damageSoulGain);
+        nextAttack.target.soul += (int)((nextAttack.target.flatDamageSoulGain) +(nextAttack.damageDone / 5) * nextAttack.target.damageSoulGain);
         }
         if (nextAttack.attacker.lifesteal >= 0.01 | nextAttack.lifeSteal >= 0.01 | nextAttack.attacker.Weapon.lifesteal >= 0.01)
         {
