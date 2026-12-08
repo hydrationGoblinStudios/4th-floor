@@ -65,6 +65,7 @@ public class SkillManager : MonoBehaviour
     private bool MomentoCriticoProc;
     private bool AlmaSobrecarregada = false;
     private bool ArcoDeEliteProc;
+    private bool PontaVitreaOn = false;
 
     public int currentDamageBonus;
 
@@ -198,6 +199,9 @@ public class SkillManager : MonoBehaviour
             case "Ataque Defensivo":
                 StartCoroutine(AtaqueDefensivoBuff(user));
                 return 0;
+            case "Aríete":
+                StartCoroutine(ArieteDebuff(target));
+                return 0;
             case "Precisão Mortal":
 
                 int x = (int)(user.Weapon.hit + (user.dex * 3) + user.luck + user.hit - (target.speed * 2) - target.luck - target.avoid);
@@ -246,6 +250,11 @@ public class SkillManager : MonoBehaviour
                 return 0;
             case "Espada Maldita":
                 target.maxhp -= 10;
+                return 0;
+            case "Lança Arcana":
+                return (int)(target.maxhp/20);
+            case "Ponto Focal":
+                user.NextStrikeCrit = (int)(user.dex / 2) + user.crit + user.Weapon.crit - target.Weapon.critAvoid;
                 return 0;
             case "Esmaga-Ossos":
                 if(user.Weapon.weight == Item.WeaponWeight.Light)
@@ -783,6 +792,16 @@ public class SkillManager : MonoBehaviour
             case "Pé de coelho":
                 user.luck += 6;
 
+                return 0;
+            case "Rompe-Cercos":
+                user.def += def/5;
+
+                return 0;
+            case "Ponta vítrea":
+                PontaVitreaOn = true;
+                user.hit += 10;
+                user.crit += 5;
+                user.Weapon.power += 3;
                 return 0;
             case "Presença Poderosa":
                 foreach(UnitBehavior ub in team)
@@ -1771,6 +1790,22 @@ public class SkillManager : MonoBehaviour
                 }
 
                 return 0;
+            case "Ponta vítrea":
+                if (user.hp > user.maxhp * 0.9 & PontaVitreaOn == false)
+                {
+                    PontaVitreaOn = true;
+                    user.hit += 10;
+                    user.crit += 5;
+                    user.Weapon.power += 3;
+                }
+                if (user.hp < user.maxhp * 0.9 & PontaVitreaOn == true)
+                {
+                    PontaVitreaOn = false;
+                    user.hit -= 10;
+                    user.crit -= 5;
+                    user.Weapon.power -= 3;
+                }
+                return 0;
             case "alvo arma de renome":
                 if (user.hp <= 0)
                 {
@@ -2308,6 +2343,12 @@ public class SkillManager : MonoBehaviour
         yield return new WaitForSeconds(10);
         user.hit -= 7;
 
+    }
+    IEnumerator ArieteDebuff(UnitBehavior target)
+    {
+        target.def -= target.SkillManager.def / 4;
+        yield return new WaitForSeconds(10);
+        target.def += target.SkillManager.def / 4;
     }
     IEnumerator ObjetoImovel(UnitBehavior user)
     {
