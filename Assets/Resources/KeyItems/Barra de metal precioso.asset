@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c48fc40e0488ab64d8c5068a46a77341, type: 3}
-  m_Name: Molde Chave 40
+  m_Name: Barra de metal precioso
   m_EditorClassIdentifier: 
   holder: {fileID: 0}
-  id: 8057
+  id: 8055
   sprite: {fileID: 0}
   type: 2
   weapontype: 0

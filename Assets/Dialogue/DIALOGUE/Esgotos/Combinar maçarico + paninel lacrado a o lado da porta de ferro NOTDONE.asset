@@ -176,6 +176,6 @@ MonoBehaviour:
   entry: 0
   exit: 0
   speaker: Ramion
-  dialogue: "Com o ma\xE7arico d\xE1 pra tirar essa chapa de metal que foi colocada
-    aqui, agora vamos ver o que tem em baixo...."
+  dialogue: "Hum, \xE9 um painelzinho, o que ser\xE1 que acontece se eu apertar algum
+    bot\xE3o?"
   sprite: {fileID: 21300000, guid: 04180ce4ac1c8c14e8a6d315051716ce, type: 3}

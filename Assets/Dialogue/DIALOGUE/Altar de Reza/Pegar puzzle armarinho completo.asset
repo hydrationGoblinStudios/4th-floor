@@ -46,7 +46,7 @@ MonoBehaviour:
   entry: 0
   exit: 0
   speaker: 
-  dialogue: Obteve <color=yellow> Sabonete
+  dialogue: "Obteve <color=green> Peda\xE7o de disco"
   sprite: {fileID: 0}
 --- !u!114 &-6202461685861323823
 MonoBehaviour:
@@ -145,7 +145,8 @@ MonoBehaviour:
   entry: 0
   exit: 0
   speaker: Ramion
-  dialogue: "Um sabonete sobrando num banheiro desses \xE9 raridade."
+  dialogue: "Aqui dentro tem um peda\xE7o de algum artefato de pedra, mas n\xE3o
+    ta completo."
   sprite: {fileID: 21300000, guid: 04180ce4ac1c8c14e8a6d315051716ce, type: 3}
 --- !u!114 &1761358115784956343
 MonoBehaviour:
@@ -223,6 +224,6 @@ MonoBehaviour:
       _dynamic: 0
   entry: 0
   exit: 0
-  item: {fileID: 0}
-  key: 0
+  item: {fileID: 11400000, guid: 68354f1a10d196c439b2222f780100ad, type: 2}
+  key: 1
   flag: 0
