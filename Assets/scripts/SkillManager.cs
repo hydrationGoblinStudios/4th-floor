@@ -28,6 +28,7 @@ public class SkillManager : MonoBehaviour
     private bool livroarriscadoboost = false;
     private bool machadodeguerraboost = false;
     private bool TecnicaImprovisadaboost = false;
+    private bool TecnicaMelhoradasboost = false;
     private bool TecnicaImprovisada3 = false;
     private bool presençainabalavel = false;
     private bool apostadoraboost = false;
@@ -64,6 +65,8 @@ public class SkillManager : MonoBehaviour
     private bool MomentoCriticoProc;
     private bool AlmaSobrecarregada = false;
     private bool ArcoDeEliteProc;
+    private bool PontaVitreaOn = false;
+    private bool PotencialIrrestritoOn = false;
 
     public int currentDamageBonus;
 
@@ -133,7 +136,23 @@ public class SkillManager : MonoBehaviour
                     user.battleManager.QueueExtraAttack(user, target);
                 }
                 return 0;
+            case "Ventania":             
+                    StartCoroutine(IconPopup(user.Icon, "Ventania"));
+                    user.battleManager.QueueExtraAttack(user, target);            
+                return 0;
+            case "Claymore":
+                if(user.speed > target.speed)
+                {
+                    return user.currentDamage / 4;
+                }
+                return 0;
+            case "Destroçar":
 
+                if (Random.Range(0, 101) <= (int)(user.dex/3))
+                {           
+                return (int)(user.currentDamage/2) + target.defenses[user.Weapon.damageType];
+                }
+                return 0;
             case "Pancada":
 
                 if (Random.Range(0, 101) <= user.dex)
@@ -180,6 +199,9 @@ public class SkillManager : MonoBehaviour
                 return 0;
             case "Ataque Defensivo":
                 StartCoroutine(AtaqueDefensivoBuff(user));
+                return 0;
+            case "Aríete":
+                StartCoroutine(ArieteDebuff(target));
                 return 0;
             case "Precisão Mortal":
 
@@ -229,6 +251,19 @@ public class SkillManager : MonoBehaviour
                 return 0;
             case "Espada Maldita":
                 target.maxhp -= 10;
+                return 0;
+            case "Lança Arcana":
+                return (int)(target.maxhp/20);
+            case "Ponto Focal":
+                user.NextStrikeCrit = (int)(user.dex / 2) + user.crit + user.Weapon.crit - target.Weapon.critAvoid;
+                return 0;
+            case "Esmaga-Ossos":
+                if(user.Weapon.weight == Item.WeaponWeight.Light)
+                {
+                    user.battleManager.currentHitBonus += 15;
+                    user.NextStrikeCrit += 5;
+                    return 3;
+                }
                 return 0;
             case "Olhos de Águia":
                 user.sureShot = true;
@@ -307,6 +342,9 @@ public class SkillManager : MonoBehaviour
                 }
 
                 return 0;
+            case "Arco Arcano":
+                StartCoroutine(ArcoMagicoBuff(user));
+                return 0;
             case "Ignorar Armadura":
                 if(user.hp >= user.maxhp * 0.9)
                 {
@@ -324,6 +362,15 @@ public class SkillManager : MonoBehaviour
                     StartCoroutine(IconPopup(user.Icon, "Icone_Mistico"));
                     user.hit -= 10;
                     user.crit -= 10;
+                }
+
+                return 0;
+            case "Insurgência Abissal ":
+
+                if (user.soul >= user.maxsoul)
+                {
+                    StartCoroutine(IconPopup(user.Icon, "Icone_Mistico"));
+                    return (int)(user.currentDamage / 2);
                 }
 
                 return 0;
@@ -523,6 +570,35 @@ public class SkillManager : MonoBehaviour
                 return 0;
             case "Armas Arcânas":
                 return 5;
+            case "Vinculo de Vida":
+                if(user.Weapon.weapontype == Item.Weapontype.Receptacle)
+                {
+                    if (team[0].hp >= 1 && team[0].hp < team[1].hp && team[0].hp < team[2].hp)
+                    {
+                        team[0].hp += (int)(user.currentDamage / 3);
+                        foreach (string skill in team[0].skills)
+                        {
+                            PostHealthChange(skill, team[0], target, team, enemyTeam);
+                        }
+                    }
+                    else if (team[1].hp >= 1 && team[1].hp < team[0].hp && team[1].hp < team[2].hp)
+                    {
+                        team[1].hp += (int)(user.currentDamage / 3);
+                        foreach (string skill in team[1].skills)
+                        {
+                            PostHealthChange(skill, team[1], target, team, enemyTeam);
+                        }
+                    }
+                    else if (team[2].hp >= 1 && team[2].hp < team[1].hp && team[2].hp < team[0].hp)
+                    {
+                        team[2].hp += (int)(user.currentDamage / 3);
+                        foreach (string skill in team[2].skills)
+                        {
+                            PostHealthChange(skill, team[2], target, team, enemyTeam);
+                        }
+                    }
+                }
+                return 0;
             default: return 0;
 
 
@@ -547,6 +623,20 @@ public class SkillManager : MonoBehaviour
                     user.Weapon.power += (user.Weapon.power + user.mag) / 2;
                 }
                 return bonus;
+
+            case "Arco do Sicário":
+             int i =  (int)(target.def/4);
+                return i;
+            case "Bênção de luz":
+                foreach (UnitBehavior ub in team)
+                {
+                    ub.hp += user.mag * 2;
+                    foreach (string skill in ub.skills)
+                    {
+                        user.SkillManager.PostHealthChange(skill, ub, target, team, enemyTeam);
+                    }
+                }
+                return 0;
             default: return 0;
         }
     }
@@ -683,8 +773,88 @@ public class SkillManager : MonoBehaviour
                 user.soulgain += (int)((15 + user.soulgain)/4);
 
                 return 0;
+            case "Acrobata":
+                if(user.position == 1)
+                {
+                    user.lifesteal += (float)0.25;
+                    user.def += 10;
+                    user.mdef += 10;
+                    user.speed += 10;
+                }
+
+                return 0;
+            case "Arco de Infantaria":
+                user.armorpen += 15;
+                user.target = "Arco de Infantaria";
+
+
+                return 0;
             case "Afiar Sensos":
                 user.avoid += 15;
+
+                return 0;
+            case "Mente Sublime":
+                user.soulgain += 5;
+
+                return 0;
+            case "Besta Reforçada":
+                user.armorpen += 15;
+
+                return 0;
+            case "Insurgência Abissal":
+                user.maxsoul += user.maxsoul / 4;
+                    return 0;
+            case "Zweinhander":
+                user.flatDamageSoulGain += 10;
+
+                return 0;
+            case "Lingua de porco":
+                user.str += maxhp/50;
+
+                return 0;
+            case "Pé de coelho":
+                user.luck += 6;
+
+                return 0;
+            case "Rompe-Cercos":
+                user.def += def/5;
+
+                return 0;
+            case "Ponta vítrea":
+                PontaVitreaOn = true;
+                user.hit += 10;
+                user.crit += 5;
+                user.Weapon.power += 3;
+                return 0;
+            case "Potencial Irrestrito":
+                PotencialIrrestritoOn = true;
+                user.crit += 20;
+                return 0;
+            case "Presença Poderosa":
+                foreach(UnitBehavior ub in team)
+                {
+                    ub.str += (int)(ub.str * 0.15);
+                    ub.speed += (int)(ub.speed * 0.15);
+                    ub.mag += (int)(ub.mag * 0.15);
+                }
+
+                return 0;
+            case "Escudo Divino":
+                user.damagereduction += user.luck/3;
+
+                return 0;
+            case "Contra-Feitiço":
+                enemyTeam[0].SkillManager.Silenced += 20;
+                enemyTeam[1].SkillManager.Silenced += 20;
+                enemyTeam[2].SkillManager.Silenced += 20;
+
+                return 0;
+            case "Ascenção":
+                StartCoroutine(AscençãoBuff(user));
+
+                return 0;
+            case "Sabre Divino":
+                StartCoroutine(SabreDivinoTimer(user,target,team,enemyTeam));
 
                 return 0;
             case "Arma de Renome":
@@ -711,6 +881,9 @@ public class SkillManager : MonoBehaviour
                 return 0;
             case "Abater os Porcos":
                 StartCoroutine(AbaterosPorcosBuff(user));
+                return 0;
+            case "Perfura-Aço":
+                user.armorpen += 25;
                 return 0;
             case "Magia Maligna":
                 if (user.position == 2)
@@ -759,6 +932,9 @@ public class SkillManager : MonoBehaviour
                 return 0;
             case "Mestre da Alma":
                 user.soulgain += 10;
+                return 0;
+            case "Poder dos Livros":
+                user.maxsoul -= user.maxsoul/5;
                 return 0;
             case "Leitura Rápida":
                  if (user.Weapon.weapontype == Item.Weapontype.Tome)
@@ -814,7 +990,6 @@ public class SkillManager : MonoBehaviour
                     user.crit += 10;
                     machadocortadoboost = true;
                 }
-
                 return 0;
 
             case "Arco da Elite":
@@ -826,11 +1001,30 @@ public class SkillManager : MonoBehaviour
                     user.crit += 10;
                 }
                 return 0;
+            case "Lança Sedenta":
+                if (user.Weapon.weapontype == Item.Weapontype.Lance)
+                {
+                    user.Weapon.power += (int)((user.Weapon.power + user.str)*0.15);
+                    user.def += (int)(def * 0.15);
+                    user.speed += (int)(speed * 0.15);
+                    user.dex += (int)(dex * 0.15);
+                }
+                return 0;
             case "Armas Magicas":
                 user.Weapon.damageType = 2;
                 return 0;
             case "Armas Arcânas":
                 user.Weapon.damageType = 2;
+                return 0;
+            case "Iceberg":
+                user.speed -= 20;
+                if(user.speed >1)
+                {
+                    user.speed = 1;
+                }
+                user.maxhp += 130;
+                user.def += 13;
+                user.mdef += 13;
                 return 0;
             case "Penetrar Defesas":
                 user.armorpen += 25;
@@ -880,6 +1074,11 @@ public class SkillManager : MonoBehaviour
                 {
                     user.lifesteal += (float)0.15;
                 }
+                return 0;
+            case "Come-Carne":
+
+                    user.lifesteal += (float)0.15;
+                
                 return 0;
             case "MotivaçãoForcada":
                 StartCoroutine(IconPopup(user.Icon, "Icone_Guerreiro"));
@@ -955,7 +1154,57 @@ public class SkillManager : MonoBehaviour
                 }
 
                 return 0;
+            case "Metamorfo":
 
+
+                StartCoroutine(IconPopup(user.Icon, "Metamorfo"));
+
+                if (user.position == 1)
+                {
+                    user.Weapon.power += (user.Weapon.power + user.str)/5;
+                    user.maxhp += maxhp/5;
+                    user.def -= def/5;
+                    user.mdef -= mdef/5;
+                }
+
+                if (user.position == 2)
+                {
+                    user.maxhp += maxhp / 10;
+                    user.Weapon.power += (user.Weapon.power + user.str) / 20;
+                }
+
+                if (user.position == 3)
+                {
+                    user.maxhp -= maxhp / 4;
+                    user.speed += speed/5;
+                    user.Weapon.power += (user.Weapon.power + user.str) / 4;
+                }
+
+                return 0;
+            case "Técnica Melhorada":
+
+
+                StartCoroutine(IconPopup(user.Icon, "Técnica Melhorada"));
+
+              
+
+                if (user.position == 2)
+                {
+                    user.str += 3;
+                    user.speed += 3;
+                    user.def += 3;
+                    user.dex += 3;
+                    user.mag += 3;
+                    user.mdef += 3;
+                    user.luck += 3;
+                }
+
+                if (user.position == 3 & user.hp >= user.maxhp * 0.9)
+                {
+                    user.crit += 25;
+                }
+
+                return 0;
 
             case "Indestrutível":
 
@@ -1083,7 +1332,17 @@ public class SkillManager : MonoBehaviour
                 }
 
                 return 0;
+            case "Machadinha Certeira":
 
+                if (user.position == 3)
+                {
+                    StartCoroutine(IconPopup(user.Icon, "Maestria da Posição 3"));
+                    user.power += 3;
+                    user.hit += 15;
+                    user.crit += 5;
+                }
+
+                return 0;
             case "Começo Afortunado":
 
                 StartCoroutine(IconPopup(user.Icon, "Começo Afortunado"));
@@ -1156,9 +1415,17 @@ public class SkillManager : MonoBehaviour
 
 
                 return 0;
+            case "Sacrifício Supremo":
+
+                if (user.Weapon.weapontype == Item.Weapontype.Receptacle)
+                {
+                    user.magicpen += 25;
+                }
 
 
-                case "Estudo de Batalha":
+                return 0;
+
+            case "Estudo de Batalha":
                 
                 StartCoroutine(EstudodeBatalha(user));
                 
@@ -1220,6 +1487,9 @@ public class SkillManager : MonoBehaviour
 
             case "Reforcar Armadura":
                 StartCoroutine(ReforçarArmadura(user));
+                return 0;
+            case "Objeto Imóvel":
+                StartCoroutine(ObjetoImovel(user));
                 return 0;
             case "Reforcar Dano":
                 if (user.Weapon.damageType == 0)
@@ -1286,6 +1556,9 @@ public class SkillManager : MonoBehaviour
                 user.Pendure = true;
                 user.lifesteal =+(float)0.4;
                 return 0;
+            case "Alma Inabalável":
+                user.Pendure = true;
+                return 0;
             case "Ataque Descuidado":
                 user.str += user.str / 5;
                 user.crit += 10;
@@ -1312,6 +1585,13 @@ public class SkillManager : MonoBehaviour
                 //if attack = Crit {user.hp += user.power/5}
 
                 return user.power / 2;
+            case "Alma Potencializada":
+
+                StartCoroutine(IconPopup(user.Icon, "Alma Potencializada"));
+
+                //if attack = Crit {user.hp += user.power/5}
+
+                return user.currentDamage / 5;
 
             case "Tiro Certeiro":
 
@@ -1472,7 +1752,33 @@ public class SkillManager : MonoBehaviour
                     TecnicaImprovisada3 = true;
                 }
                 return 0;
+            case "Técnica Melhorada":
 
+                if (user.position == 1 & user.hp <= user.maxhp / 2 & !TecnicaMelhoradasboost)
+                {
+                    StartCoroutine(IconPopup(user.Icon, "Tecnica Melhorada"));
+                    user.lifesteal += 25;
+                    user.Weapon.power += 5;
+                    TecnicaMelhoradasboost = true;
+
+                }
+
+                if (user.position == 1 & user.hp > user.maxhp / 2 & TecnicaMelhoradasboost)
+                {
+                    StartCoroutine(IconPopup(user.Icon, "Tecnica Melhorada"));
+                    user.lifesteal -= 25;
+                    user.Weapon.power -= 5;
+                    TecnicaMelhoradasboost = false;
+
+                }
+
+                if (user.position == 3 & user.hp <= user.maxhp * 0.9 & TecnicaImprovisada3)
+                {
+                    StartCoroutine(IconPopup(user.Icon, "Tecnica Melhorada"));
+                    user.crit -= 25;
+                    TecnicaMelhoradasboost = true;
+                }
+                return 0;
             case "Machado Cortado":
 
                 if (user.hp < user.maxhp * 0.8 & machadocortadoboost == true)
@@ -1511,6 +1817,34 @@ public class SkillManager : MonoBehaviour
                 }
 
                 return 0;
+            case "Ponta vítrea":
+                if (user.hp > user.maxhp * 0.9 & PontaVitreaOn == false)
+                {
+                    PontaVitreaOn = true;
+                    user.hit += 10;
+                    user.crit += 5;
+                    user.Weapon.power += 3;
+                }
+                if (user.hp < user.maxhp * 0.9 & PontaVitreaOn == true)
+                {
+                    PontaVitreaOn = false;
+                    user.hit -= 10;
+                    user.crit -= 5;
+                    user.Weapon.power -= 3;
+                }
+                return 0;
+            case "Potencial Irrestrito":
+                if (user.hp > user.maxhp * 0.9 & PotencialIrrestritoOn == false)
+                {
+                    PotencialIrrestritoOn = true;
+                    user.crit += 20;
+                }
+                if (user.hp < user.maxhp * 0.9 & PotencialIrrestritoOn == true)
+                {
+                    PotencialIrrestritoOn = false;
+                    user.crit -= 20;
+                }
+                return 0;
             case "alvo arma de renome":
                 if (user.hp <= 0)
                 {
@@ -1537,6 +1871,15 @@ public class SkillManager : MonoBehaviour
                 StartCoroutine(IconPopup(user.Icon, "Persistência"));
                 user.speed = speed + ((user.maxhp - user.hp) / 10);
 
+                return 0;
+            case "Presença Poderosa":
+                if(user.hp <= 0)
+                foreach (UnitBehavior ub in team)
+                {
+                    ub.str -= (int)(ub.str * 0.15);
+                    ub.speed -= (int)(ub.speed * 0.15);
+                    ub.mag -= (int)(ub.mag * 0.15);
+                }
                 return 0;
 
 
@@ -1756,6 +2099,20 @@ public class SkillManager : MonoBehaviour
             }
         }
     }
+    IEnumerator SabreDivinoTimer(UnitBehavior user, UnitBehavior target, List<UnitBehavior> team, List<UnitBehavior> enemyTeam)
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(6);
+            StartCoroutine(IconPopup(user.Icon, "Cura"));
+
+            user.hp += (int)user.hp / 10;
+            foreach (string skill in user.skills)
+            {
+                PostHealthChange(skill, user, target, team, enemyTeam);
+            }
+        }
+    }
     IEnumerator SalvacaoTimer(UnitBehavior user, UnitBehavior target, List<UnitBehavior> team, List<UnitBehavior> enemyTeam)
     {
         while (true)
@@ -1959,6 +2316,12 @@ public class SkillManager : MonoBehaviour
         user.speed -= arcodarapidezboost;
 
     }
+    IEnumerator ArcoMagicoBuff(UnitBehavior user)
+    {
+        user.mdef += 6;
+        yield return new WaitForSeconds(7);
+        user.mdef += 6;
+    }
     IEnumerator ReceptaculoAmaldiçoado(UnitBehavior target)
     {
         Receptaculoamaldiçoadospeed = (int)target.speed / 10;
@@ -2020,6 +2383,20 @@ public class SkillManager : MonoBehaviour
         user.hit -= 7;
 
     }
+    IEnumerator ArieteDebuff(UnitBehavior target)
+    {
+        target.def -= target.SkillManager.def / 4;
+        yield return new WaitForSeconds(10);
+        target.def += target.SkillManager.def / 4;
+    }
+    IEnumerator ObjetoImovel(UnitBehavior user)
+    {
+        while (true) { 
+        user.def += 4;
+        yield return new WaitForSeconds(2);
+        }
+
+    }
     IEnumerator PerfurarDebuff(UnitBehavior target)
     {
         target.def -= target.SkillManager.def /5;
@@ -2048,6 +2425,20 @@ public class SkillManager : MonoBehaviour
         user.mdef += mdef / 10;
         yield return new WaitForSeconds(15);
         user.skills.Add("RitmoDaCacada3");
+    }
+
+    IEnumerator AscençãoBuff(UnitBehavior user)
+    {
+        yield return new WaitForSeconds(15);
+        user.str += str;
+        user.mag += mag;
+        user.dex += dex;
+        user.def += def;
+        user.speed += speed;
+        user.luck += luck;
+        user.mdef += mdef;
+        user.soulgain += user.soulgain/2 + 8;
+
     }
     IEnumerator AbaterosPorcosBuff(UnitBehavior user)
     {

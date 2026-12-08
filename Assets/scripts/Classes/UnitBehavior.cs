@@ -56,6 +56,7 @@ public class UnitBehavior : MonoBehaviour
     public int maxsoul;
     public float soulgain;
     public float damageSoulGain =1;
+    public float flatDamageSoulGain =1;
     [Header("Status que não aparecem na UI")]
     public int damagereduction;
     public float lifesteal;
@@ -103,7 +104,7 @@ public class UnitBehavior : MonoBehaviour
     public bool sureCrit;
     public bool protecao;
     public int NextStrikeCrit;
-
+    public int currentDamage;
     void Start()
     {   //lembrar de manter o objeto de player acima do objeto do inimigo
         if(Weapon != null)
