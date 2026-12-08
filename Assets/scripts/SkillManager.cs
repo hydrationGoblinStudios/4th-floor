@@ -332,6 +332,9 @@ public class SkillManager : MonoBehaviour
                 }
 
                 return 0;
+            case "Arco Arcano":
+                StartCoroutine(ArcoMagicoBuff(user));
+                return 0;
             case "Ignorar Armadura":
                 if(user.hp >= user.maxhp * 0.9)
                 {
@@ -601,6 +604,10 @@ public class SkillManager : MonoBehaviour
                     user.Weapon.power += (user.Weapon.power + user.mag) / 2;
                 }
                 return bonus;
+
+            case "Arco do Sicário":
+             int i =  (int)(target.def/4);
+                return i;
             default: return 0;
         }
     }
@@ -737,8 +744,32 @@ public class SkillManager : MonoBehaviour
                 user.soulgain += (int)((15 + user.soulgain)/4);
 
                 return 0;
+            case "Acrobata":
+                if(user.position == 1)
+                {
+                    user.lifesteal += (float)0.25;
+                    user.def += 10;
+                    user.mdef += 10;
+                    user.speed += 10;
+                }
+
+                return 0;
+            case "Arco de Infantaria":
+                user.armorpen += 15;
+                user.target = "Arco de Infantaria";
+
+
+                return 0;
             case "Afiar Sensos":
                 user.avoid += 15;
+
+                return 0;
+            case "Mente Sublime":
+                user.soulgain += 5;
+
+                return 0;
+            case "Besta Reforçada":
+                user.armorpen += 15;
 
                 return 0;
             case "Zweinhander":
@@ -913,7 +944,6 @@ public class SkillManager : MonoBehaviour
                     user.crit += 10;
                     machadocortadoboost = true;
                 }
-
                 return 0;
 
             case "Arco da Elite":
@@ -2211,6 +2241,12 @@ public class SkillManager : MonoBehaviour
         yield return new WaitForSeconds(10);
         user.speed -= arcodarapidezboost;
 
+    }
+    IEnumerator ArcoMagicoBuff(UnitBehavior user)
+    {
+        user.mdef += 6;
+        yield return new WaitForSeconds(7);
+        user.mdef += 6;
     }
     IEnumerator ReceptaculoAmaldiçoado(UnitBehavior target)
     {
