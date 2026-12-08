@@ -66,6 +66,7 @@ public class SkillManager : MonoBehaviour
     private bool AlmaSobrecarregada = false;
     private bool ArcoDeEliteProc;
     private bool PontaVitreaOn = false;
+    private bool PotencialIrrestritoOn = false;
 
     public int currentDamageBonus;
 
@@ -364,6 +365,15 @@ public class SkillManager : MonoBehaviour
                 }
 
                 return 0;
+            case "Insurgência Abissal ":
+
+                if (user.soul >= user.maxsoul)
+                {
+                    StartCoroutine(IconPopup(user.Icon, "Icone_Mistico"));
+                    return (int)(user.currentDamage / 2);
+                }
+
+                return 0;
 
             case "Poção de Foco":
                 if (poçãodeforçastacks >= 1)
@@ -617,6 +627,16 @@ public class SkillManager : MonoBehaviour
             case "Arco do Sicário":
              int i =  (int)(target.def/4);
                 return i;
+            case "Bênção de luz":
+                foreach (UnitBehavior ub in team)
+                {
+                    ub.hp += user.mag * 2;
+                    foreach (string skill in ub.skills)
+                    {
+                        user.SkillManager.PostHealthChange(skill, ub, target, team, enemyTeam);
+                    }
+                }
+                return 0;
             default: return 0;
         }
     }
@@ -781,6 +801,9 @@ public class SkillManager : MonoBehaviour
                 user.armorpen += 15;
 
                 return 0;
+            case "Insurgência Abissal":
+                user.maxsoul += user.maxsoul / 4;
+                    return 0;
             case "Zweinhander":
                 user.flatDamageSoulGain += 10;
 
@@ -802,6 +825,10 @@ public class SkillManager : MonoBehaviour
                 user.hit += 10;
                 user.crit += 5;
                 user.Weapon.power += 3;
+                return 0;
+            case "Potencial Irrestrito":
+                PotencialIrrestritoOn = true;
+                user.crit += 20;
                 return 0;
             case "Presença Poderosa":
                 foreach(UnitBehavior ub in team)
@@ -1804,6 +1831,18 @@ public class SkillManager : MonoBehaviour
                     user.hit -= 10;
                     user.crit -= 5;
                     user.Weapon.power -= 3;
+                }
+                return 0;
+            case "Potencial Irrestrito":
+                if (user.hp > user.maxhp * 0.9 & PotencialIrrestritoOn == false)
+                {
+                    PotencialIrrestritoOn = true;
+                    user.crit += 20;
+                }
+                if (user.hp < user.maxhp * 0.9 & PotencialIrrestritoOn == true)
+                {
+                    PotencialIrrestritoOn = false;
+                    user.crit -= 20;
                 }
                 return 0;
             case "alvo arma de renome":
