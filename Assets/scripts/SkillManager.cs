@@ -176,6 +176,14 @@ public class SkillManager : MonoBehaviour
                 {
                     return 0;
                 }
+            case "Besouro Empalado":
+                user.mag += 4;
+                target.mag -= 4;
+                return 0;
+            case "Mão do Afogado":
+                user.soul += 10;
+                target.soul -= 10;
+                return 0;
             case "Lanca Perfurante":
                 if(target.position != 3 && user.Weapon.weapontype == Item.Weapontype.Lance)
                 {
@@ -851,6 +859,10 @@ public class SkillManager : MonoBehaviour
                 return 0;
             case "Ascenção":
                 StartCoroutine(AscençãoBuff(user));
+
+                return 0;
+            case "Fios Dourados":
+                StartCoroutine(FiosDouradosTimer(user,target,team,enemyTeam));
 
                 return 0;
             case "Sabre Divino":
@@ -2130,6 +2142,27 @@ public class SkillManager : MonoBehaviour
             }
             lowestHpUb.hp += (int)user.mag / 2;
             lowestHpUb.speed += 4;
+            foreach (string skill in lowestHpUb.skills)
+            {
+                PostHealthChange(skill, lowestHpUb, target, team, enemyTeam);
+            }
+        }
+    }
+    IEnumerator FiosDouradosTimer(UnitBehavior user, UnitBehavior target, List<UnitBehavior> team, List<UnitBehavior> enemyTeam)
+    {
+        while (true)
+        {
+            UnitBehavior lowestHpUb = user;
+            yield return new WaitForSeconds(18);
+            StartCoroutine(IconPopup(user.Icon, "Cura"));
+            foreach (UnitBehavior ub in team)
+            {
+                if (ub.hp < lowestHpUb.hp)
+                {
+                    lowestHpUb = ub;
+                }
+            }
+            lowestHpUb.hp += (int)user.mag * 2;
             foreach (string skill in lowestHpUb.skills)
             {
                 PostHealthChange(skill, lowestHpUb, target, team, enemyTeam);
